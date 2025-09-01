@@ -45,15 +45,15 @@
 			<key>config</key>
 			<dict>
 				<key>argumenttype</key>
-				<integer>2</integer>
+				<integer>1</integer>
 				<key>keyword</key>
 				<string>imdb</string>
 				<key>subtext</key>
-				<string>Random from all lists (or specify: fiction, documentaries, animation, great_documentaries)</string>
+				<string>Random movie/show from your combined IMDb list</string>
 				<key>text</key>
 				<string>Random IMDb Item</string>
 				<key>withspace</key>
-				<true/>
+				<false/>
 			</dict>
 			<key>type</key>
 			<string>alfred.workflow.input.keyword</string>
@@ -167,18 +167,18 @@ Randomly select and open movies/shows from your IMDb export.
 			<key>config</key>
 			<dict>
 				<key>default</key>
-				<string>~/Downloads/imdb_export.csv</string>
+				<string></string>
 				<key>placeholder</key>
-				<string>Path to your IMDb CSV export</string>
+				<string>Path to your IMDb CSV file (optional - defaults to csv/combined_imdb.csv)</string>
 				<key>required</key>
 				<false/>
 				<key>trim</key>
 				<true/>
 			</dict>
 			<key>description</key>
-			<string>Path to your IMDb CSV export file</string>
+			<string>Custom path to your IMDb CSV export file</string>
 			<key>label</key>
-			<string>IMDb CSV Path</string>
+			<string>Custom CSV Path</string>
 			<key>type</key>
 			<string>textfield</string>
 			<key>variable</key>
