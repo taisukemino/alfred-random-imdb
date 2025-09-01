@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.random-imdb.workflow</string>
+	<key>category</key>
+	<string>Productivity</string>
+	<key>connections</key>
+	<dict>
+		<key>E1D2C3B4-F5A6-7890-1234-567890ABCDEF</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>D1C2B3A4-F5E6-7890-1234-567890ABCDEF</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+			</dict>
+		</array>
+		<key>D1C2B3A4-F5E6-7890-1234-567890ABCDEF</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>C1B2A3D4-F5E6-7890-1234-567890ABCDEF</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>Taisuke Mino</string>
+	<key>description</key>
+	<string>Randomly select and open movies/shows from your IMDb export</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Random IMDb</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argumenttype</key>
+				<integer>2</integer>
+				<key>keyword</key>
+				<string>imdb</string>
+				<key>subtext</key>
+				<string>Random from all lists (or specify: fiction, documentaries, animation, great_documentaries)</string>
+				<key>text</key>
+				<string>Random IMDb Item</string>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.keyword</string>
+			<key>uid</key>
+			<string>E1D2C3B4-F5A6-7890-1234-567890ABCDEF</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>python3 random_imdb.py "{query}"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>D1C2B3A4-F5E6-7890-1234-567890ABCDEF</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>browser</key>
+				<string></string>
+				<key>spaces</key>
+				<string></string>
+				<key>url</key>
+				<string>{query}</string>
+				<key>utf8</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.openurl</string>
+			<key>uid</key>
+			<string>C1B2A3D4-F5E6-7890-1234-567890ABCDEF</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>## Random IMDb Workflow
+
+Randomly select and open movies/shows from your IMDb export.
+
+### Setup
+1. Export your IMDb list:
+   - Go to your IMDb watchlist or ratings
+   - Click the "..." menu → "Export this list"
+   - Save as `imdb_export.csv` in your Downloads folder
+   
+2. Optional: Configure custom CSV path
+   - Right-click the workflow → "Configure Workflow Environment Variables"
+   - Add: IMDB_CSV_PATH = /path/to/your/imdb_export.csv
+
+### Usage
+- `imdb` - Random from all lists
+- `imdb fiction` - Random from fiction list
+- `imdb documentaries` - Random from documentaries list
+- `imdb animation` - Random from animation list
+- `imdb great_documentaries` - Random from great documentaries list
+
+### Features
+- Reads from IMDb CSV export
+- Shows title, year, rating, and type
+- Opens directly in your browser
+- Error logging
+
+### Troubleshooting
+- Ensure your CSV file is at ~/Downloads/imdb_export.csv
+- Check ~/.alfred_random_imdb.log for errors
+- Re-export your list if items seem outdated</string>
+	<key>uidata</key>
+	<dict>
+		<key>E1D2C3B4-F5A6-7890-1234-567890ABCDEF</key>
+		<dict>
+			<key>xpos</key>
+			<integer>40</integer>
+			<key>ypos</key>
+			<integer>40</integer>
+		</dict>
+		<key>D1C2B3A4-F5E6-7890-1234-567890ABCDEF</key>
+		<dict>
+			<key>xpos</key>
+			<integer>240</integer>
+			<key>ypos</key>
+			<integer>40</integer>
+		</dict>
+		<key>C1B2A3D4-F5E6-7890-1234-567890ABCDEF</key>
+		<dict>
+			<key>xpos</key>
+			<integer>440</integer>
+			<key>ypos</key>
+			<integer>40</integer>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>~/Downloads/imdb_export.csv</string>
+				<key>placeholder</key>
+				<string>Path to your IMDb CSV export</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Path to your IMDb CSV export file</string>
+			<key>label</key>
+			<string>IMDb CSV Path</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>IMDB_CSV_PATH</string>
+		</dict>
+	</array>
+	<key>version</key>
+	<string>1.0.0</string>
+	<key>webaddress</key>
+	<string>https://github.com</string>
+</dict>
+</plist>
